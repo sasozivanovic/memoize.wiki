@@ -21,7 +21,7 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 | Biblatex     |                         | dependencies | Built-in support can be loaded by executing key `biblatex`; see manual section 5.7.5.|
 | Forest       |                         |              | Automatically loaded built-in support: environment `forest` and command `\Forest` are automemoized; see manual section 5.7.3.|
 | PGF          |                         | effects      | Automatically loaded built-in support; see manual section 5.7.1.|
-| Tcolorbox    | `breakable` or `float` boxes | memoization  | Such tcolorboxes cannot be memoized. Automatically switching memoization off for these and only these boxes is non-trivial, an attempt is made in `memoize-doc.sty`, used to typeset Memoize documentation. Full support can most likely only be implemented from within tcolorbox itself. |
+| Tcolorbox    | keys `breakable` and `float` | memoization  | Tcolorboxes applying these keys cannot be memoized. Automatically switching memoization off for these and only these boxes is non-trivial, an attempt is made in `memoize-doc.sty`, used to typeset Memoize documentation. Full support can most likely only be implemented from within tcolorbox itself. |
 | TikZ         |                         |              | Automatically loaded built-in support: environment `tikzpicture` and command `\tikz` are automemoized; see manual section 5.7.3.|
 |              | `\tikz`                 | auto         | Automatically loaded built-in support: a dedicated `collector`; see manual section 5.7.2.|
 |              | `remember picture`      | memoization  | Pictures using this key cannot be externalized; see manual section 3.1.|
