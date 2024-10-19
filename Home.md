@@ -14,6 +14,7 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 | LaTeX        | `\ref`                  | dependencies | Automatically loaded built-in support; see manual section 3.3.|
 |              | `\label`                | effects      | Automatically loaded built-in support; see manual sections 4.2.1 and 4.2.3.|
 |              | `verbatim`              | memoization  | Use `verbatim` and `capture=vbox`.|
+|              | hyperlinks              | memoization  | Hyperlinks do not survive memoization. Disable Memoize in the final version of the document, best by loading package `nomemoize` instead of `memoize`; see manual section 2.10.|
 | Algorithmic  | `algorithmic`           | memoization  | Use `capture=vbox`.|
 | Beamer       |                         | other        | In Beamer class, load Memoize by `\RequirePackage` *before* `\documentclass{beamer}`|
 |              |                         | dependencies | Automatically loaded built-in support; see manual sections 5.7.4, 2.7 and 4.2.4. Use `per overlay` to produce a separate extern for each overlay.|
