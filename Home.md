@@ -25,4 +25,4 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 | TikZ         |                         |              | Automatically loaded built-in support: environment `tikzpicture` and command `\tikz` are automemoized; see manual section 5.7.3.|
 |              | `\tikz`                 | auto         | Automatically loaded built-in support: a dedicated `collector`; see manual section 5.7.2.|
 |              | `remember picture`      | memoization  | Pictures using this key cannot be externalized; see manual section 3.1.|
-| TikZ: matrix | `\matrix`               | memoization  | Use `verbatim`. |
+|              | `\matrix`               | memoization  | Use `verbatim`. |
