@@ -26,4 +26,4 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 |              | `\tikz`                 | auto         | Automatically loaded built-in support: a dedicated `collector`; see manual section 5.7.2.|
 |              | `remember picture`      | memoization  | Pictures using this key cannot be externalized; see manual section 3.1.|
 |              | `\matrix`               | memoization  | Use `verbatim`. |
-
+| TikZ-cd      | `tikzcd`                | memoization  | Use `verbatim`. |
