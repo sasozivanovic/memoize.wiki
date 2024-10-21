@@ -27,3 +27,4 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 |              | `remember picture`      | memoization  | Pictures using this key cannot be externalized; see manual section 3.1.|
 |              | `\matrix`               | memoization  | Use `verbatim`. |
 | TikZ-cd      | `tikzcd`                | memoization  | Use `verbatim`. |
+|[todo](https://ctan.org/pkg/todo) | `\todo`, `\Todo` | dependencies | More complex setup needed. Refer to [this issue](https://github.com/sasozivanovic/memoize/issues/26#issuecomment-2424971239). Note: The fix needs a quite recent version of memoize (as of 2024-10-21) |
