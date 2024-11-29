@@ -8,6 +8,10 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 * Auto: This pertains to commands which are memoized automatically, by submitting them to key `auto`; see manual section 2.3 and the cross-references therein. The issue is how to determine where the invocation of the command stops, i.e. what are its arguments?
   * Some commands conform to the LaTeX3 argument specification (even if they are not defined in a LaTeX3 way; note that LaTeX3-style commands never require any user intervention); these can be addressed by `auto`-key `args`, see manual section 2.3 and the cross-references therein. 
   * Commands with weird argument structure require a dedicated `collector` or such, see manual section 4.5.  The canonical example is `\tikz`.
+* Version: `memoize` requires a particular version of a third-party package, typically because updated versions have been modified to work with `memoize`.
+  * In some cases, the specified version may be required for auto-memoization of commands or environments provided by the package. An example is `prooftrees`.
+  * In others, the specified version is also or instead required to avoid errors when `memoize` is loaded. `prooftrees` is an example of the former.
+* Incompatible: `memoize` must not be loaded (or, if loaded must be disabled). One example is the `standalone` class.
 
 | Package      | Command or environment  | Issue        | Notes |
 | :----------- | :---------------------- | :----------- | :---- |
@@ -21,6 +25,11 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 | Biblatex     |                         | dependencies | Built-in support can be loaded by executing key `biblatex`; see manual section 5.7.5.|
 | Forest       |                         |              | Automatically loaded built-in support: environment `forest` and command `\Forest` are automemoized; see manual section 5.7.3.|
 | PGF          |                         | effects      | Automatically loaded built-in support; see manual section 5.7.1.|
+| Prooftrees   |                         | version      | Requires version 0.9 or later; `memoize` breaks earlier versions.|
+|              | `prooftree` *or* `tableau`| auto       | Automatically loaded support in package: *either* environment `prooftree` *or* environment `tableau` are automemoized; see package manual.|
+| Standalone   |                         |              | Package works; class does not.|
+|              | `standalone` (pkg)      |              | No support required.|
+|              | `standalone` (class)    | incompatible | Not supported: do not load `memoize`.|
 | Tcolorbox    | keys `breakable` and `float` | memoization  | Tcolorboxes applying these keys cannot be memoized. Automatically switching memoization off for these and only these boxes is non-trivial. An attempt is made in `memoize-doc.sty`, used to typeset Memoize documentation. Full support can most likely only be implemented from within tcolorbox itself. |
 | TikZ         |                         |              | Automatically loaded built-in support: environment `tikzpicture` and command `\tikz` are automemoized; see manual section 5.7.3.|
 |              | `\tikz`                 | auto         | Automatically loaded built-in support: a dedicated `collector`; see manual section 5.7.2.|
