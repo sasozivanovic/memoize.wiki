@@ -19,21 +19,33 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 |              | `\label`                | effects      | Automatically loaded built-in support; see manual sections 4.2.1 and 4.2.3.|
 |              | `verbatim`              | memoization  | Use `verbatim` and `capture=vbox`.|
 |              | hyperlinks              | memoization  | Hyperlinks do not survive memoization. Disable Memoize in the final version of the document, best by loading package `nomemoize` instead of `memoize`; see manual section 2.10.|
+|              | `ltproperties`          | dependencies | Limited support in `memoize-ext` for special cases.|
+|              |                         | effects      | |
+|              | `\DocumentMetadata`     | memoization  | Version 1.4.1 and earlier need patch to prevent loss of graphics state.|
+|              | tagging                 | effects      | Memoization discards taggng, rendering content inaccessible.|
+|              |                         | memoization  | Memoization may cause compilation errors and/or warnings.|
+|              |                         | dependencies | Correct tagging may depend on settings outside memoized content.|
 | Algorithmic  | `algorithmic`           | memoization  | Use `capture=vbox`.|
 | Beamer       |                         | other        | In Beamer class, load Memoize by `\RequirePackage` *before* `\documentclass{beamer}`|
 |              |                         | dependencies | Automatically loaded built-in support; see manual sections 5.7.4, 2.7 and 4.2.4. Use `per overlay` to produce a separate extern for each overlay.|
 | Biblatex     |                         | dependencies | Built-in support can be loaded by executing key `biblatex`; see manual section 5.7.5.|
 | Forest       |                         |              | Automatically loaded built-in support: environment `forest` and command `\Forest` are automemoized; see manual section 5.7.3.|
+|              |                         | tagging      | Use `forest-ext`. Auto-tagging by default.|
+| ltx-talk     |                         | other        | Requires `\memoize-ext`. Beamer-style support. May be loaded after `\documentclass{ltx-talk}`.|
+|              |                         | dependencies | Use `per overlay` to produce a separate extern for each overlay.|
 | PGF          |                         | effects      | Automatically loaded built-in support; see manual section 5.7.1.|
 | Prooftrees   |                         | version      | Requires version 0.9 or later; `memoize` breaks earlier versions.|
 |              | `prooftree` *or* `tableau`| auto       | Automatically loaded support in package: *either* environment `prooftree` *or* environment `tableau` are automemoized; see package manual.|
+|              |                         | tagging      | Requires version 0.9.3 or later. Auto-tagging enabled by default.|
 | Standalone   |                         |              | Package works; class does not.|
 |              | `standalone` (pkg)      |              | No support required.|
 |              | `standalone` (class)    | incompatible | Not supported: do not load `memoize`.|
 | Tcolorbox    | keys `breakable` and `float` | memoization  | Tcolorboxes applying these keys cannot be memoized. Automatically switching memoization off for these and only these boxes is non-trivial. An attempt is made in `memoize-doc.sty`, used to typeset Memoize documentation. Full support can most likely only be implemented from within tcolorbox itself. |
 | TikZ         |                         |              | Automatically loaded built-in support: environment `tikzpicture` and command `\tikz` are automemoized; see manual section 5.7.3.|
+|              |                         | tagging      | Use `memoize-ext`: plugs `alt`, `actualtext` and `artifact` only.|
 |              | `\tikz`                 | auto         | Automatically loaded built-in support: a dedicated `collector`; see manual section 5.7.2.|
 |              | `remember picture`      | memoization  | Pictures using this key cannot be externalized; see manual section 3.1.|
 |              | `\matrix`               | memoization  | Use `verbatim`. |
 | TikZ-cd      | `tikzcd`                | memoization  | Use `verbatim`. |
 |[todo](https://ctan.org/pkg/todo) | `\todo`, `\Todo` | dependencies | More complex setup needed. Refer to [this issue](https://github.com/sasozivanovic/memoize/issues/26#issuecomment-2424971239). Note: The fix needs a quite recent version of memoize (as of 2024-10-21) |
+|              |                         | tagging      | Memoization **must** be disabled for `todo` notes if tagging is active. Use `memoize-ext` to ensure notes are automatically marked as unmemoizable. |
