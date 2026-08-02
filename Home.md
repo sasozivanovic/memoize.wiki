@@ -12,6 +12,7 @@ might change.  The memoized code should be recompiled if the cross-reference or 
   * In some cases, the specified version may be required for auto-memoization of commands or environments provided by the package. An example is `prooftrees`.
   * In others, the specified version is also or instead required to avoid errors when `memoize` is loaded. `prooftrees` is an example of the former.
 * Incompatible: `memoize` must not be loaded (or, if loaded must be disabled). One example is the `standalone` class.
+* Tagging: issues arising if generating tagged PDF.
 
 | Package      | Command or environment  | Issue        | Notes |
 | :----------- | :---------------------- | :----------- | :---- |
@@ -22,8 +23,8 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 |              | `ltproperties`          | dependencies | Limited support in `memoize-ext` for special cases.|
 |              |                         | effects      | |
 |              | `\DocumentMetadata`     | memoization  | Version 1.4.1 and earlier need patch to prevent loss of graphics state.|
-|              | tagging                 | effects      | Memoization discards taggng, rendering content inaccessible.|
-|              |                         | memoization  | Memoization may cause compilation errors and/or warnings.|
+|              | tagging                 | effects      | By default, memoization discards taggng, rendering content inaccessible. Some support provided by `memoize-ext`.|
+|              |                         | memoization  | By default, memoization may cause compilation errors and/or warnings.|
 |              |                         | dependencies | Correct tagging may depend on settings outside memoized content.|
 | Algorithmic  | `algorithmic`           | memoization  | Use `capture=vbox`.|
 | Beamer       |                         | other        | In Beamer class, load Memoize by `\RequirePackage` *before* `\documentclass{beamer}`|
@@ -31,7 +32,7 @@ might change.  The memoized code should be recompiled if the cross-reference or 
 | Biblatex     |                         | dependencies | Built-in support can be loaded by executing key `biblatex`; see manual section 5.7.5.|
 | Forest       |                         |              | Automatically loaded built-in support: environment `forest` and command `\Forest` are automemoized; see manual section 5.7.3.|
 |              |                         | tagging      | Use `forest-ext`. Auto-tagging by default.|
-| ltx-talk     |                         | other        | Requires `\memoize-ext`. Beamer-style support. May be loaded after `\documentclass{ltx-talk}`.|
+| ltx-talk     |                         | other        | Requires `memoize-ext`. Beamer-style support. May be loaded after `\documentclass{ltx-talk}`.|
 |              |                         | dependencies | Use `per overlay` to produce a separate extern for each overlay.|
 | PGF          |                         | effects      | Automatically loaded built-in support; see manual section 5.7.1.|
 | Prooftrees   |                         | version      | Requires version 0.9 or later; `memoize` breaks earlier versions.|
